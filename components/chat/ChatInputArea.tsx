@@ -110,8 +110,8 @@ export default function ChatInputArea({
         <div className="flex-1 bg-white rounded-[20px] shadow-sm border border-sage-light/50 py-1 px-2 relative overflow-hidden">
           {/* Highlight backdrop layer for text exceeding 1000 characters */}
           <div className="absolute inset-0 px-2 py-1.5 pointer-events-none text-[15px] leading-relaxed whitespace-pre-wrap break-words z-0" aria-hidden="true" style={{ color: 'transparent', height: textareaRef.current?.style.height }}>
-            <span>{input.slice(0, 1000)}</span>
-            <mark className="bg-orange-200/60 text-transparent">{input.slice(1000)}</mark>
+            <span>{input.slice(0, 500)}</span>
+            <mark className="bg-orange-200/60 text-transparent">{input.slice(500)}</mark>
           </div>
           <textarea
             ref={textareaRef}
@@ -144,7 +144,7 @@ export default function ChatInputArea({
         {input.trim() ? (
           <button
             type="submit"
-            disabled={isLoading || isGenerating || input.length > 1000 || hasReachedAnonLimit || hasReachedTurnLimit}
+            disabled={isLoading || isGenerating || input.length > 500 || hasReachedAnonLimit || hasReachedTurnLimit}
             onMouseDown={(e) => e.preventDefault()} // 防止点击发送按钮时抢走输入框的焦点
             className="bg-sage-primary text-white w-[38px] h-[38px] rounded-full hover:bg-sage-dark disabled:opacity-40 transition-colors flex items-center justify-center shrink-0 shadow-sm mb-0.5"
           >
@@ -162,9 +162,9 @@ export default function ChatInputArea({
         )}
       </form>
       
-      {input.length > 900 && !hasReachedAnonLimit && !hasReachedTurnLimit && (
-        <div className={`text-right text-[12px] pr-12 pt-1 transition-colors ${input.length > 1000 ? 'text-red-500 font-medium' : 'text-orange-400'}`}>
-          {input.length}/1000
+      {input.length > 450 && !hasReachedAnonLimit && !hasReachedTurnLimit && (
+        <div className={`text-right text-[12px] pr-12 pt-1 transition-colors ${input.length > 500 ? 'text-red-500 font-medium' : 'text-orange-400'}`}>
+          {input.length}/500
         </div>
       )}
     </div>
