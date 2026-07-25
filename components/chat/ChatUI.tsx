@@ -21,7 +21,7 @@ import { usePostHog } from "posthog-js/react";
 // 🕒 情绪断代时间配置（方便本地测试）
 // 测试时可以把这些值改成较短的时间，例如 1 * 60 * 1000 (1分钟)
 // ==========================================
-const IDLE_TIMEOUT_MS = 1 * 60 * 1000;         // 常规代谢：默认 6 小时 (测试环境 1 分钟)
+const IDLE_TIMEOUT_MS = 6 * 60 * 60 * 1000;         // 常规代谢：默认 6 小时 (开发测试环境 1 分钟)
 
 export default function ChatUI({ sessionId, diaryId, topic, t, contextDiaryId, paymentId }: { sessionId: string, diaryId?: string, topic?: string, t?: string, contextDiaryId?: string, paymentId?: string }) {
   const [input, setInput] = useState("");
@@ -70,7 +70,7 @@ export default function ChatUI({ sessionId, diaryId, topic, t, contextDiaryId, p
     isLongIdleTime,
     isInitializing,
     error,
-  } = useChatSession(sessionId, backgroundGenerating, contextDiaryId);
+  } = useChatSession(sessionId, backgroundGenerating, contextDiaryId, IDLE_TIMEOUT_MS);
 
   const userMsgCount = messages.filter(m => m.role === "user" && !messageDiaryMap[m.id]).length;
   const canGenerate = userMsgCount >= 2;
@@ -112,7 +112,7 @@ export default function ChatUI({ sessionId, diaryId, topic, t, contextDiaryId, p
 
   const handleGenerateDiaryWithQuotaCheck = (isFromCurtain: boolean) => {
     if (user !== null && user.quota < 1) {
-      setErrorMsg("墨水已耗尽");
+      setErrorMsg("探索机会已用完");
       return;
     }
     posthog?.capture('diary_generation_started', { isFromCurtain, messageCount: userMsgCount });

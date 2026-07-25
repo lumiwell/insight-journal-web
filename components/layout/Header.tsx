@@ -5,7 +5,7 @@ import { useAuth } from "@/context/AuthContext";
 import { useRouter, usePathname } from "next/navigation";
 import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { LogOut, Droplets, Download, Trash2, AlertTriangle, Settings, Leaf, Book } from "lucide-react";
+import { LogOut, Droplets, Download, Trash2, AlertTriangle, Settings, Leaf, Book, Sparkles } from "lucide-react";
 import SettingsModal from "@/components/ui/SettingsModal";
 import GlobalGeneratingIndicator from "./GlobalGeneratingIndicator";
 
@@ -158,10 +158,10 @@ export default function Header() {
                       </div>
                       <div className="border-t border-gray-100"></div>
                       <div className="px-4 py-3 flex justify-between items-center bg-sage-50/50">
-                        <span className="text-[13px] text-sage-dark/80 font-medium">剩余墨水</span>
+                        <span className="text-[13px] text-sage-dark/80 font-medium">剩余探索机会</span>
                         <div className="flex items-center gap-1.5 text-sage-primary">
-                          <Droplets size={14} />
-                          <span className="text-[14px] font-bold">{user.quota} 滴</span>
+                          <Sparkles size={14} />
+                          <span className="text-[14px] font-bold">{user.quota} 次</span>
                         </div>
                       </div>
                       <div className="border-t border-gray-100"></div>
@@ -185,8 +185,8 @@ export default function Header() {
                           }}
                           className="block px-4 py-2 text-sage-dark hover:bg-sage-50 transition-colors flex items-center gap-3 font-medium text-sm text-sage-dark/80 hover:text-sage-dark"
                         >
-                          <Droplets size={16} />
-                          补充墨水
+                          <Sparkles size={16} />
+                          获取探索机会
                         </Link>
                         <button
                           onClick={() => {

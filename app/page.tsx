@@ -209,19 +209,16 @@ export default function LandingPage() {
             <div className="mb-4">
               <span className="text-4xl font-bold text-sage-dark">$3.99</span>
             </div>
-            <div className="text-sm text-sage-dark/90 font-medium mb-8">
-              包含 4 滴墨水 (均价 $1.00/次)
-            </div>
             <ul className="text-sm text-sage-dark/80 space-y-3 mb-8">
-               <li className="flex gap-2 items-center"><CheckCircle2 className="text-sage-primary shrink-0" size={18} /> 1 滴墨水 = 1 篇 AI 专属日记</li>
-               <li className="flex gap-2 items-center"><CheckCircle2 className="text-sage-primary shrink-0" size={18} /> 对话不消耗墨水</li>
+               <li className="flex gap-2 items-center"><CheckCircle2 className="text-sage-primary shrink-0" size={18} /> 4 次完整的情绪梳理</li>
+               <li className="flex gap-2 items-center"><CheckCircle2 className="text-sage-primary shrink-0" size={18} /> 4 篇深度洞察日记</li>
             </ul>
             <button 
               onClick={() => handleSubscribe(process.env.NEXT_PUBLIC_DODO_PRICE_INK_4)} 
               disabled={isSubscribing === process.env.NEXT_PUBLIC_DODO_PRICE_INK_4}
               className="mt-auto w-full py-3 rounded-full font-medium border-2 border-sage-primary text-sage-primary hover:bg-sage-50 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              {isSubscribing === process.env.NEXT_PUBLIC_DODO_PRICE_INK_4 ? "正在连接..." : "购买墨水"}
+              {isSubscribing === process.env.NEXT_PUBLIC_DODO_PRICE_INK_4 ? "正在连接..." : "立即购买"}
             </button>
           </div>
 
@@ -238,19 +235,17 @@ export default function LandingPage() {
                 <span className="text-4xl font-bold text-white">$9.99</span>
                 <span className="bg-white text-sage-dark px-2.5 py-1 rounded-md text-sm font-bold mb-1 shadow-sm">省 17%</span>
               </div>
-              <div className="text-sm text-white/90 font-medium mb-8">
-                包含 12 滴墨水 (均价 $0.83/次)
-              </div>
               <ul className="text-sm text-white/90 space-y-3 mb-8">
-                 <li className="flex gap-2 items-center"><CheckCircle2 className="text-sage-primary shrink-0" size={18} /> 1 滴墨水 = 1 篇 AI 专属日记</li>
-                 <li className="flex gap-2 items-center"><CheckCircle2 className="text-sage-primary shrink-0" size={18} /> 对话不消耗墨水</li>
+                 <li className="flex gap-2 items-center"><CheckCircle2 className="text-sage-primary shrink-0" size={18} /> 12 次完整的情绪梳理</li>
+                 <li className="flex gap-2 items-center"><CheckCircle2 className="text-sage-primary shrink-0" size={18} /> 12 篇深度洞察日记</li>
+                 <li className="flex gap-2 items-center"><CheckCircle2 className="text-sage-primary shrink-0" size={18} /> 基于日记继续对话</li>
               </ul>
               <button 
                 onClick={() => handleSubscribe(process.env.NEXT_PUBLIC_DODO_PRICE_INK_12)} 
                 disabled={isSubscribing === process.env.NEXT_PUBLIC_DODO_PRICE_INK_12}
                 className="mt-auto w-full py-3 rounded-full font-bold bg-sage-primary text-white hover:bg-[#7a9179] transition-colors shadow-lg shadow-sage-primary/20 disabled:opacity-50 disabled:cursor-not-allowed"
               >
-                {isSubscribing === process.env.NEXT_PUBLIC_DODO_PRICE_INK_12 ? "正在连接..." : "购买墨水"}
+                {isSubscribing === process.env.NEXT_PUBLIC_DODO_PRICE_INK_12 ? "正在连接..." : "立即购买"}
               </button>
             </div>
           </div>
@@ -263,19 +258,17 @@ export default function LandingPage() {
               <span className="text-4xl font-bold text-sage-dark">$19.99</span>
               <span className="bg-sage-primary text-white px-2.5 py-1 rounded-md text-sm font-bold mb-1 shadow-sm">省 34%</span>
             </div>
-            <div className="text-sm text-sage-dark/90 font-medium mb-8">
-              包含 30 滴墨水 (均价 $0.66/次)
-            </div>
             <ul className="text-sm text-sage-dark/80 space-y-3 mb-8">
-               <li className="flex gap-2 items-center"><CheckCircle2 className="text-sage-primary shrink-0" size={18} /> 1 滴墨水 = 1 篇 AI 专属日记</li>
-               <li className="flex gap-2 items-center"><CheckCircle2 className="text-sage-primary shrink-0" size={18} /> 对话不消耗墨水</li>
+               <li className="flex gap-2 items-center"><CheckCircle2 className="text-sage-primary shrink-0" size={18} /> 30 次完整的情绪梳理</li>
+               <li className="flex gap-2 items-center"><CheckCircle2 className="text-sage-primary shrink-0" size={18} /> 30 篇深度洞察日记</li>
+               <li className="flex gap-2 items-center"><CheckCircle2 className="text-sage-primary shrink-0" size={18} /> 基于日记继续对话</li>
             </ul>
             <button 
               onClick={() => handleSubscribe(process.env.NEXT_PUBLIC_DODO_PRICE_INK_30)} 
               disabled={isSubscribing === process.env.NEXT_PUBLIC_DODO_PRICE_INK_30}
               className="mt-auto w-full py-3 rounded-full font-medium border-2 border-sage-primary text-sage-primary hover:bg-sage-50 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              {isSubscribing === process.env.NEXT_PUBLIC_DODO_PRICE_INK_30 ? "正在连接..." : "购买墨水"}
+              {isSubscribing === process.env.NEXT_PUBLIC_DODO_PRICE_INK_30 ? "正在连接..." : "立即购买"}
             </button>
           </div>
         </div>

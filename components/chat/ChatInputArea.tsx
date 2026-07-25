@@ -69,9 +69,9 @@ export default function ChatInputArea({
             className="inline-block bg-gradient-to-r from-sage-50 to-orange-50 text-sage-dark/80 px-4 py-1.5 rounded-full text-[13px] shadow-sm font-medium cursor-pointer hover:-translate-y-0.5 hover:shadow-md active:scale-95 transition-all"
           >
             {hasReachedAnonLimit ? (
-              <><span className="text-orange-500 font-semibold underline decoration-orange-500/30 underline-offset-2">免费开始</span>，解锁更多且记录不丢失 ✨</>
+              <><span className="text-orange-500 font-semibold underline decoration-orange-500/30 underline-offset-2">注册并继续</span>，当前进度不丢失 ✨</>
             ) : (
-              <>剩余 {10 - userMsgCount} 轮体验，<span className="text-orange-500 font-semibold underline decoration-orange-500/30 underline-offset-2">免费</span>解锁更多，记录不丢失 ✨</>
+              <>剩余 {10 - userMsgCount} 轮体验，<span className="text-orange-500 font-semibold underline decoration-orange-500/30 underline-offset-2">注册</span>保存进度并继续 ✨</>
             )}
           </button>
         </motion.div>
@@ -117,7 +117,7 @@ export default function ChatInputArea({
             ref={textareaRef}
             className={`w-full bg-transparent px-2 py-1.5 text-[15px] focus:outline-none placeholder-sage-muted text-sage-dark resize-none slim-scrollbar block leading-relaxed max-h-[120px] relative z-10 ${isDisabledLogical ? 'opacity-50 cursor-not-allowed' : ''}`}
             style={{ overflowY: 'auto' }}
-            placeholder={hasReachedAnonLimit ? "体验已完成，点击上方气泡免费开始..." : hasReachedTurnLimit ? "对话已满载，请结晶为日记..." : "此刻你在想些什么？"}
+            placeholder={hasReachedAnonLimit ? "体验已完成，点击上方气泡注册并继续..." : hasReachedTurnLimit ? "对话已满载，请结晶为日记..." : "此刻你在想些什么？"}
             value={input}
             rows={1}
             onChange={(e) => {
