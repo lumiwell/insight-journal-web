@@ -57,7 +57,27 @@ export default function LandingPage() {
   };
 
   return (
-    <div className="min-h-screen bg-background font-sans text-sage-dark selection:bg-sage-primary/20 relative">
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "SoftwareApplication",
+            "name": "觉察 (HermeticBox)",
+            "applicationCategory": "HealthAndFitnessApplication",
+            "operatingSystem": "WebBrowser",
+            "url": "https://hermeticbox.com",
+            "offers": {
+              "@type": "Offer",
+              "price": "3.99",
+              "priceCurrency": "USD"
+            },
+            "description": "用 AI 引导式对话记录每一天，看清情绪背后的思维模式，练习更自信的表达。每天几分钟，情商在对话中悄悄养成。"
+          })
+        }}
+      />
+      <div className="min-h-screen bg-background font-sans text-sage-dark selection:bg-sage-primary/20 relative">
       {/* Background decorations wrapped to prevent overflow */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
         <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-sage-primary/10 rounded-full blur-3xl pointer-events-none" />
@@ -277,5 +297,6 @@ export default function LandingPage() {
       </section>
 
     </div>
+    </>
   );
 }

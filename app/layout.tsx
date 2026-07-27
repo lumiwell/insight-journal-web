@@ -19,8 +19,31 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "觉察",
-  description: "觉察 - 你的认知之镜",
+  metadataBase: new URL('https://hermeticbox.com'),
+  title: "觉察 - 你的认知之镜",
+  description: "用 AI 引导式对话记录每一天，看清情绪背后的思维模式，练习更自信的表达。",
+  openGraph: {
+    title: "觉察 - 你的认知之镜",
+    description: "用 AI 引导式对话记录每一天，看清情绪背后的思维模式，练习更自信的表达。每天几分钟，情商在对话中悄悄养成。",
+    url: "https://hermeticbox.com",
+    siteName: "觉察",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 675,
+        alt: "觉察 - AI 心理日记应用",
+      },
+    ],
+    locale: "zh_CN",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "觉察 - 你的认知之镜",
+    description: "用 AI 引导式对话记录每一天，看清情绪背后的思维模式。",
+    images: ["/og-image.png"],
+  },
 };
 
 import type { Viewport } from 'next'
