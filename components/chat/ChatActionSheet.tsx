@@ -60,43 +60,6 @@ export default function ChatActionSheet({
             </div>
             
             <div className="max-w-md mx-auto mt-6 space-y-4">
-              {process.env.NODE_ENV === 'development' && (
-                <button
-                  onClick={() => {
-                    setShowActionSheet(false);
-                    
-                    let exportText = "";
-                    let roundCount = 0;
-
-                    messages.forEach((msg) => {
-                      const partsText = msg.parts && msg.parts.length > 0
-                        ? msg.parts.filter((p: any) => p.type === "text").map((p: any) => p.text).join("")
-                        : ((msg as any).content || "");
-                        
-                      if (!partsText.trim()) return;
-                        
-                      if (msg.role === "user") {
-                        roundCount++;
-                        if (roundCount > 1) exportText += "\n";
-                        exportText += `## 第${roundCount}轮\n用户：${partsText}\n`;
-                      } else if (msg.role === "assistant") {
-                        if (roundCount === 0) {
-                          roundCount++;
-                          exportText += `## 第${roundCount}轮\n`;
-                        }
-                        exportText += `\n回复：\n${partsText}\n\n`;
-                      }
-                    });
-
-                    navigator.clipboard.writeText(exportText.trim())
-                      .then(() => alert("【开发者工具】对话记录复制成功！"))
-                      .catch(() => alert("复制失败"));
-                  }}
-                  className="w-full py-4 text-[14px] font-medium text-sage-primary/80 bg-sage-50/50 rounded-2xl hover:bg-sage-100/50 transition-colors border border-sage-200/50"
-                >
-                  👨‍💻 [内部] 导出本局对话供调优
-                </button>
-              )}
 
               <button
                 onClick={() => setShowActionSheet(false)}

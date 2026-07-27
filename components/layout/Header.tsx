@@ -111,21 +111,24 @@ export default function Header() {
              <span>觉察</span>
            </Link>
         )}
-        {/* 移动端隐藏该按钮 */}
-        {user ? (
-          <Link href="/journal" className="text-sm font-medium text-sage-primary hover:text-sage-dark transition-colors hidden sm:block">
-            进入日记
-          </Link>
-        ) : !isAuthPage ? (
-          <div className="hidden sm:flex items-center gap-6 ml-4">
-            <Link href="/#features" onClick={(e) => handleNavClick(e, "#features")} className="text-sm font-medium text-sage-dark hover:text-sage-primary transition-colors px-2 py-1">
-              特性
-            </Link>
-            <Link href="/#pricing" onClick={(e) => handleNavClick(e, "#pricing")} className="text-sm font-medium text-sage-dark hover:text-sage-primary transition-colors px-2 py-1">
-              定价
-            </Link>
-          </div>
-        ) : null}
+        {!loading && (
+          user ? (
+            <div className="hidden sm:flex items-center gap-6 ml-4">
+              <Link href="/pricing" className="text-sm font-medium text-sage-primary hover:text-sage-dark transition-colors px-2 py-1">
+                价格
+              </Link>
+            </div>
+          ) : !isAuthPage ? (
+            <div className="hidden sm:flex items-center gap-6 ml-4">
+              <Link href="/#features" onClick={(e) => handleNavClick(e, "#features")} className="text-sm font-medium text-sage-dark hover:text-sage-primary transition-colors px-2 py-1">
+                特性
+              </Link>
+              <Link href="/#pricing" onClick={(e) => handleNavClick(e, "#pricing")} className="text-sm font-medium text-sage-dark hover:text-sage-primary transition-colors px-2 py-1">
+                价格
+              </Link>
+            </div>
+          ) : null
+        )}
       </div>
       <div>
         {!loading && (
@@ -166,23 +169,9 @@ export default function Header() {
                       </div>
                       <div className="border-t border-gray-100"></div>
                       <div className="py-1">
-                        {/* 移动端专用的“进入日记”入口 */}
                         <Link
-                          href="/journal"
+                          href="/pricing"
                           onClick={() => setIsDropdownOpen(false)}
-                          className="sm:hidden px-4 py-2.5 text-sage-dark hover:bg-sage-50 transition-colors flex items-center gap-3 font-medium text-sm text-sage-dark/80 hover:text-sage-dark"
-                        >
-                          <Book size={16} />
-                          日记本
-                        </Link>
-                        
-
-                        <Link
-                          href="/#pricing"
-                          onClick={(e) => {
-                            handleNavClick(e, "#pricing");
-                            setIsDropdownOpen(false);
-                          }}
                           className="block px-4 py-2 text-sage-dark hover:bg-sage-50 transition-colors flex items-center gap-3 font-medium text-sm text-sage-dark/80 hover:text-sage-dark"
                         >
                           <Sparkles size={16} />
