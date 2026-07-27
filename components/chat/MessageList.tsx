@@ -139,10 +139,9 @@ export default function MessageList({
         <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="w-full flex justify-center my-6">
           <div className="text-sage-dark/80 text-[14px] max-w-[85%] text-center leading-relaxed">
             你已经走得很深了，现在是时候收获了。<br />
-            你可以点击 <button onClick={() => handleGenerateDiary(false)} disabled={isGenerating || isLoading} className="text-sage-primary font-medium hover:underline inline-flex items-center gap-0.5 disabled:opacity-50 disabled:no-underline disabled:cursor-not-allowed align-bottom mx-0.5">
+            点击 <button onClick={() => handleGenerateDiary(false)} disabled={isGenerating || isLoading} className="text-sage-primary font-medium hover:underline inline-flex items-center gap-0.5 disabled:opacity-50 disabled:no-underline disabled:cursor-not-allowed align-bottom mx-0.5">
               生成日记
-            </button>。<br/>
-            <span className="text-sage-dark/80 text-[13px] mt-1.5 inline-block">结晶为日记之后，你仍然可以基于日记继续对话与探索。</span>
+            </button>，你仍然可以基于日记继续对话。
           </div>
         </motion.div>
       )}

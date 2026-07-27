@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { Sparkles, BrainCircuit, HeartHandshake, ArrowRight, CheckCircle2, Leaf } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
@@ -14,7 +15,7 @@ export default function LandingPage() {
   const [paymentError, setPaymentError] = useState("");
   const [isSubscribing, setIsSubscribing] = useState<string | null>(null);
 
-  const handleSubscribe = async (priceId: string | undefined) => {
+  const handleSubscribe = async (priceId: string | undefined, source: string = 'landing_page') => {
     if (!priceId) return;
     if (!user) {
       router.push('/login?returnTo=%2F%23pricing');
@@ -30,7 +31,8 @@ export default function LandingPage() {
         body: JSON.stringify({ 
           price_id: priceId, 
           return_url: window.location.origin + "/chat",
-          cancel_url: window.location.origin + "/#pricing"
+          cancel_url: window.location.origin + "/#pricing",
+          source: source
         }),
       });
       
@@ -98,13 +100,13 @@ export default function LandingPage() {
           transition={{ duration: 0.6, delay: 0.3 }}
           className="flex flex-col sm:flex-row gap-4 items-center"
         >
-          <button 
-            onClick={handleStart}
+          <Link 
+            href="/chat"
             className="px-8 py-4 bg-sage-primary text-white rounded-full font-medium text-lg hover:bg-[#7a9179] transition-all hover:shadow-lg shadow-sage-primary/20 flex items-center justify-center gap-2"
           >
             {user ? "开始对话" : "免费开始"}
             <ArrowRight size={20} />
-          </button>
+          </Link>
           <button onClick={(e) => { e.preventDefault(); document.querySelector('#pricing')?.scrollIntoView({ behavior: 'smooth' }); }} className="px-8 py-4 bg-transparent text-sage-dark border border-sage-light rounded-full font-medium text-lg hover:bg-sage-light/50 transition-all">
             了解定价
           </button>

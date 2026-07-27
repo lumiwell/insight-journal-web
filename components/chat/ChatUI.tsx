@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import Cookies from "js-cookie";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronLeft } from "lucide-react";
@@ -186,6 +187,10 @@ export default function ChatUI({ sessionId, diaryId, topic, t, contextDiaryId, p
   const hasReachedAnonLimit = isAnonymous && userMsgCount >= 10;
   const showReachedAnonLimitUI = hasReachedAnonLimit && !isLoading;
 
+  // Logged-in user limits
+  const isApproachingTurnLimit = !isAnonymous && userMsgCount >= 25 && userMsgCount < 30;
+  const showApproachingTurnLimitUI = isApproachingTurnLimit && !isLoading;
+
   const getEmptyStateContent = () => {
     if (topic === "工作焦虑") {
       return { title: "面对工作", subtitle: "不要急，慢慢说，是哪些事情让你感到焦虑？" };
@@ -237,8 +242,8 @@ export default function ChatUI({ sessionId, diaryId, topic, t, contextDiaryId, p
           {/* 全局的进度胶囊已移至 Header.tsx */}
         </AnimatePresence>
         
-        <button 
-          onClick={() => router.push('/')}
+        <Link 
+          href="/"
           className={`absolute top-4 sm:top-6 z-40 p-2.5 rounded-full transition-all duration-500 ${
             isNavVisible 
                   ? 'opacity-100 translate-x-0 left-4 sm:left-6 bg-white/50 backdrop-blur-md text-sage-dark/70 hover:text-sage-dark hover:bg-white/70 shadow-[0_4px_12px_-2px_rgba(0,0,0,0.08)] border border-white/60' 
@@ -246,7 +251,7 @@ export default function ChatUI({ sessionId, diaryId, topic, t, contextDiaryId, p
           }`}
         >
           <ChevronLeft size={24} strokeWidth={2.5} />
-        </button>
+        </Link>
 
         <div className="absolute top-4 sm:top-6 left-0 w-full h-[44px] z-50 transition-all duration-500 pointer-events-none opacity-100 translate-y-0">
           <GlobalGeneratingIndicator />
@@ -290,9 +295,11 @@ export default function ChatUI({ sessionId, diaryId, topic, t, contextDiaryId, p
           hasReachedAnonLimit={showReachedAnonLimitUI}
           hasReachedTurnLimit={showTurnLimitUI}
           isApproachingAnonLimit={showApproachingAnonLimitUI}
+          isApproachingTurnLimit={showApproachingTurnLimitUI}
           userMsgCount={userMsgCount}
           setShowActionSheet={setShowActionSheet}
           isDisabledLogical={hasReachedAnonLimit || hasReachedTurnLimit}
+          handleGenerateDiary={handleGenerateDiaryWithQuotaCheck}
         />
       </motion.div>
       

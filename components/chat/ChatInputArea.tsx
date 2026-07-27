@@ -12,9 +12,11 @@ interface ChatInputAreaProps {
   hasReachedAnonLimit: boolean;
   hasReachedTurnLimit: boolean;
   isApproachingAnonLimit: boolean;
+  isApproachingTurnLimit: boolean;
   userMsgCount: number;
   setShowActionSheet: (show: boolean) => void;
   isDisabledLogical: boolean;
+  handleGenerateDiary?: (isFromCurtain: boolean) => void;
 }
 
 export default function ChatInputArea({
@@ -26,9 +28,11 @@ export default function ChatInputArea({
   hasReachedAnonLimit,
   hasReachedTurnLimit,
   isApproachingAnonLimit,
+  isApproachingTurnLimit,
   userMsgCount,
   setShowActionSheet,
-  isDisabledLogical
+  isDisabledLogical,
+  handleGenerateDiary
 }: ChatInputAreaProps) {
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const router = useRouter();
@@ -62,18 +66,17 @@ export default function ChatInputArea({
 
   return (
     <div className={`w-full px-3 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] bg-white/70 sm:bg-white/50 backdrop-blur-md transition-all duration-700`}>
-      {(isApproachingAnonLimit || hasReachedAnonLimit) && (
+      {(isApproachingAnonLimit || hasReachedAnonLimit || isApproachingTurnLimit) && (
         <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="max-w-3xl mx-auto mb-2 text-center">
-          <button 
-            onClick={() => router.push('/register?returnTo=/chat')}
-            className="inline-block bg-gradient-to-r from-sage-50 to-orange-50 text-sage-dark/80 px-4 py-1.5 rounded-full text-[13px] shadow-sm font-medium cursor-pointer hover:-translate-y-0.5 hover:shadow-md active:scale-95 transition-all"
-          >
+          <div className="inline-block bg-gradient-to-r from-sage-50 to-orange-50 text-sage-dark/80 px-4 py-1.5 rounded-full text-[13px] shadow-sm font-medium transition-all">
             {hasReachedAnonLimit ? (
-              <><span className="text-orange-500 font-semibold underline decoration-orange-500/30 underline-offset-2">注册并继续</span>，当前进度不丢失 ✨</>
+              <><span onClick={() => router.push('/register?returnTo=/chat')} className="text-orange-500 font-semibold underline decoration-orange-500/30 underline-offset-2 cursor-pointer hover:text-orange-600 transition-colors">注册并继续</span>，当前进度不丢失 ✨</>
+            ) : isApproachingAnonLimit ? (
+              <>剩余 {10 - userMsgCount} 轮体验，<span onClick={() => router.push('/register?returnTo=/chat')} className="text-orange-500 font-semibold underline decoration-orange-500/30 underline-offset-2 cursor-pointer hover:text-orange-600 transition-colors">注册</span>保存进度并继续 ✨</>
             ) : (
-              <>剩余 {10 - userMsgCount} 轮体验，<span className="text-orange-500 font-semibold underline decoration-orange-500/30 underline-offset-2">注册</span>保存进度并继续 ✨</>
+              <>剩余 {30 - userMsgCount} 轮对话，建议<span onClick={() => handleGenerateDiary && handleGenerateDiary(false)} className="text-orange-500 font-semibold underline decoration-orange-500/30 underline-offset-2 cursor-pointer hover:text-orange-600 transition-colors">生成日记</span> ✨</>
             )}
-          </button>
+          </div>
         </motion.div>
       )}
       <form onSubmit={onSubmit} className="flex gap-2 items-end max-w-3xl mx-auto w-full relative">
