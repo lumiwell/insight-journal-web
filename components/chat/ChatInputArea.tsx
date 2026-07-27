@@ -12,9 +12,11 @@ interface ChatInputAreaProps {
   hasReachedAnonLimit: boolean;
   hasReachedTurnLimit: boolean;
   isApproachingAnonLimit: boolean;
+  isApproachingTurnLimit: boolean;
   userMsgCount: number;
   setShowActionSheet: (show: boolean) => void;
   isDisabledLogical: boolean;
+  handleGenerateDiary?: (isFromCurtain: boolean) => void;
 }
 
 export default function ChatInputArea({
@@ -26,9 +28,11 @@ export default function ChatInputArea({
   hasReachedAnonLimit,
   hasReachedTurnLimit,
   isApproachingAnonLimit,
+  isApproachingTurnLimit,
   userMsgCount,
   setShowActionSheet,
-  isDisabledLogical
+  isDisabledLogical,
+  handleGenerateDiary
 }: ChatInputAreaProps) {
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const router = useRouter();
@@ -62,46 +66,45 @@ export default function ChatInputArea({
 
   return (
     <div className={`w-full px-3 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] bg-white/70 sm:bg-white/50 backdrop-blur-md transition-all duration-700`}>
-      {(isApproachingAnonLimit || hasReachedAnonLimit) && (
+      {(isApproachingAnonLimit || hasReachedAnonLimit || isApproachingTurnLimit) && (
         <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="max-w-3xl mx-auto mb-2 text-center">
-          <button 
-            onClick={() => router.push('/register?returnTo=/chat')}
-            className="inline-block bg-gradient-to-r from-sage-50 to-orange-50 text-sage-dark/80 px-4 py-1.5 rounded-full text-[13px] shadow-sm font-medium cursor-pointer hover:-translate-y-0.5 hover:shadow-md active:scale-95 transition-all"
-          >
+          <div className="inline-block bg-gradient-to-r from-sage-50 to-orange-50 text-sage-dark/80 px-4 py-1.5 rounded-full text-[13px] shadow-sm font-medium transition-all">
             {hasReachedAnonLimit ? (
-              <><span className="text-orange-500 font-semibold underline decoration-orange-500/30 underline-offset-2">免费开始</span>，解锁更多且记录不丢失 ✨</>
+              <><span onClick={() => router.push('/register?returnTo=/chat')} className="text-orange-500 font-semibold underline decoration-orange-500/30 underline-offset-2 cursor-pointer hover:text-orange-600 transition-colors">注册并继续</span>，当前进度不丢失 ✨</>
+            ) : isApproachingAnonLimit ? (
+              <>剩余 {10 - userMsgCount} 轮体验，<span onClick={() => router.push('/register?returnTo=/chat')} className="text-orange-500 font-semibold underline decoration-orange-500/30 underline-offset-2 cursor-pointer hover:text-orange-600 transition-colors">注册</span>保存进度并继续 ✨</>
             ) : (
-              <>剩余 {10 - userMsgCount} 轮体验，<span className="text-orange-500 font-semibold underline decoration-orange-500/30 underline-offset-2">免费</span>解锁更多，记录不丢失 ✨</>
+              <>剩余 {30 - userMsgCount} 轮对话，建议<span onClick={() => handleGenerateDiary && handleGenerateDiary(false)} className="text-orange-500 font-semibold underline decoration-orange-500/30 underline-offset-2 cursor-pointer hover:text-orange-600 transition-colors">生成日记</span> ✨</>
             )}
-          </button>
+          </div>
         </motion.div>
       )}
       <form onSubmit={onSubmit} className="flex gap-2 items-end max-w-3xl mx-auto w-full relative">
         {input.trim().length === 0 && userMsgCount === 0 && (
-          <div className="absolute bottom-full left-0 w-full mb-1">
-            <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="flex gap-2.5 px-1 py-1 overflow-x-auto slim-scrollbar no-scrollbar items-center">
+          <div className="absolute bottom-full left-0 w-full mb-0.5">
+            <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="flex gap-1.5 px-1 py-1 overflow-x-auto slim-scrollbar no-scrollbar items-center">
               <button
                 type="button"
                 onClick={() => setInput("最近工作压力很大，让我觉得很焦虑，我该怎么办？")}
-                className="whitespace-nowrap flex items-center gap-1.5 bg-amber-50/80 border border-amber-200/50 text-amber-800/80 px-3.5 py-1.5 rounded-full text-[12px] font-medium shadow-sm hover:bg-amber-100/80 hover:shadow transition-all hover:-translate-y-0.5"
+                className="whitespace-nowrap flex items-center gap-1 bg-amber-50/80 border border-amber-200/50 text-amber-800/80 px-2.5 py-1 rounded-full text-[11px] font-medium shadow-sm hover:bg-amber-100/80 hover:shadow transition-all hover:-translate-y-0.5"
               >
-                <Briefcase size={13} className="text-amber-600/80" />
+                <Briefcase size={12} className="text-amber-600/80" />
                 工作焦虑
               </button>
               <button
                 type="button"
                 onClick={() => setInput("在感情关系中我遇到了一些困扰，感觉很内耗...")}
-                className="whitespace-nowrap flex items-center gap-1.5 bg-rose-50/80 border border-rose-200/50 text-rose-800/80 px-3.5 py-1.5 rounded-full text-[12px] font-medium shadow-sm hover:bg-rose-100/80 hover:shadow transition-all hover:-translate-y-0.5"
+                className="whitespace-nowrap flex items-center gap-1 bg-rose-50/80 border border-rose-200/50 text-rose-800/80 px-2.5 py-1 rounded-full text-[11px] font-medium shadow-sm hover:bg-rose-100/80 hover:shadow transition-all hover:-translate-y-0.5"
               >
-                <Users size={13} className="text-rose-600/80" />
+                <Users size={12} className="text-rose-600/80" />
                 关系困扰
               </button>
               <button
                 type="button"
                 onClick={() => setInput("我感觉失去了目标和方向，想跟你聊聊")}
-                className="whitespace-nowrap flex items-center gap-1.5 bg-sky-50/80 border border-sky-200/50 text-sky-800/80 px-3.5 py-1.5 rounded-full text-[12px] font-medium shadow-sm hover:bg-sky-100/80 hover:shadow transition-all hover:-translate-y-0.5"
+                className="whitespace-nowrap flex items-center gap-1 bg-sky-50/80 border border-sky-200/50 text-sky-800/80 px-2.5 py-1 rounded-full text-[11px] font-medium shadow-sm hover:bg-sky-100/80 hover:shadow transition-all hover:-translate-y-0.5"
               >
-                <Compass size={13} className="text-sky-600/80" />
+                <Compass size={12} className="text-sky-600/80" />
                 自我探索
               </button>
             </motion.div>
@@ -110,14 +113,14 @@ export default function ChatInputArea({
         <div className="flex-1 bg-white rounded-[20px] shadow-sm border border-sage-light/50 py-1 px-2 relative overflow-hidden">
           {/* Highlight backdrop layer for text exceeding 1000 characters */}
           <div className="absolute inset-0 px-2 py-1.5 pointer-events-none text-[15px] leading-relaxed whitespace-pre-wrap break-words z-0" aria-hidden="true" style={{ color: 'transparent', height: textareaRef.current?.style.height }}>
-            <span>{input.slice(0, 1000)}</span>
-            <mark className="bg-orange-200/60 text-transparent">{input.slice(1000)}</mark>
+            <span>{input.slice(0, 500)}</span>
+            <mark className="bg-orange-200/60 text-transparent">{input.slice(500)}</mark>
           </div>
           <textarea
             ref={textareaRef}
             className={`w-full bg-transparent px-2 py-1.5 text-[15px] focus:outline-none placeholder-sage-muted text-sage-dark resize-none slim-scrollbar block leading-relaxed max-h-[120px] relative z-10 ${isDisabledLogical ? 'opacity-50 cursor-not-allowed' : ''}`}
             style={{ overflowY: 'auto' }}
-            placeholder={hasReachedAnonLimit ? "体验已完成，点击上方气泡免费开始..." : hasReachedTurnLimit ? "对话已满载，请结晶为日记..." : "此刻你在想些什么？"}
+            placeholder={hasReachedAnonLimit ? "体验已完成，点击上方气泡注册并继续..." : hasReachedTurnLimit ? "对话已满载，请结晶为日记..." : "此刻你在想些什么？"}
             value={input}
             rows={1}
             onChange={(e) => {
@@ -144,7 +147,7 @@ export default function ChatInputArea({
         {input.trim() ? (
           <button
             type="submit"
-            disabled={isLoading || isGenerating || input.length > 1000 || hasReachedAnonLimit || hasReachedTurnLimit}
+            disabled={isLoading || isGenerating || input.length > 500 || hasReachedAnonLimit || hasReachedTurnLimit}
             onMouseDown={(e) => e.preventDefault()} // 防止点击发送按钮时抢走输入框的焦点
             className="bg-sage-primary text-white w-[38px] h-[38px] rounded-full hover:bg-sage-dark disabled:opacity-40 transition-colors flex items-center justify-center shrink-0 shadow-sm mb-0.5"
           >
@@ -162,9 +165,9 @@ export default function ChatInputArea({
         )}
       </form>
       
-      {input.length > 900 && !hasReachedAnonLimit && !hasReachedTurnLimit && (
-        <div className={`text-right text-[12px] pr-12 pt-1 transition-colors ${input.length > 1000 ? 'text-red-500 font-medium' : 'text-orange-400'}`}>
-          {input.length}/1000
+      {input.length > 450 && !hasReachedAnonLimit && !hasReachedTurnLimit && (
+        <div className={`text-right text-[12px] pr-12 pt-1 transition-colors ${input.length > 500 ? 'text-red-500 font-medium' : 'text-orange-400'}`}>
+          {input.length}/500
         </div>
       )}
     </div>

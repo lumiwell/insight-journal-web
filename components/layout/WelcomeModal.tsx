@@ -30,7 +30,6 @@ export default function WelcomeModal() {
       setStep(step + 1);
     } else {
       setIsOpen(false);
-      router.push('/chat');
     }
   };
 
@@ -68,8 +67,8 @@ export default function WelcomeModal() {
             AI 会为您生成包含“情绪、身体感受、事实与新视角”的结构化草稿，您可以自由且无感地编辑它，以此来精准重塑当日的思绪，完成真正的复盘与成长。
           </p>
           <div className="bg-sage-50/80 p-3 rounded-xl border border-sage-100/50 mt-4 text-sm text-sage-dark font-medium text-center">
-            每次生成日记将消耗 1 滴墨水。<br/>
-            我们已<span className="text-sage-primary font-bold">赠送您 2 滴墨水</span>，快去体验吧！
+            每次认知萃取将消耗 1 次探索机会。<br/>
+            我们已<span className="text-sage-primary font-bold">赠送您 2 次探索机会</span>，快去体验吧！
           </div>
         </div>
       )
@@ -141,7 +140,7 @@ export default function WelcomeModal() {
               onClick={handleNext}
               className="w-full py-3.5 bg-sage-primary hover:bg-sage-dark text-white rounded-2xl font-medium tracking-wide transition-colors shadow-sm"
             >
-              {step === 3 ? "开始对话" : "下一步"}
+              {step === 3 ? "开启觉察之旅" : "下一步"}
             </button>
           </div>
           </div>

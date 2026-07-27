@@ -3,9 +3,7 @@ import { useChat } from '@ai-sdk/react';
 import Cookies from 'js-cookie';
 import { fetchWithAuth } from '@/lib/api';
 
-const IDLE_TIMEOUT_MS = 1 * 60 * 1000;
-
-export function useChatSession(sessionId: string, backgroundGenerating: boolean, initialContextDiaryId?: string) {
+export function useChatSession(sessionId: string, backgroundGenerating: boolean, initialContextDiaryId?: string, IDLE_TIMEOUT_MS: number = 6 * 60 * 60 * 1000) {
   const [contextDiaryTitle, setContextDiaryTitle] = useState<string | null>(null);
   const [activeContextDiaryId, setActiveContextDiaryId] = useState<string | null>(initialContextDiaryId || null);
   const activeContextDiaryIdRef = useRef<string | null>(initialContextDiaryId || null);

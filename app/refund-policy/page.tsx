@@ -48,10 +48,10 @@ export default function RefundPolicyPage() {
             <section>
               <h2 className="text-xl font-semibold mb-3">2. 48小时全额退款保证</h2>
               <p>
-                如果您在首次购买墨水包后感到不满意，您可以在<strong className="font-semibold text-sage-dark">购买后的 48 小时内</strong>且未使用墨水的情况下申请全额退款，我们将不问任何理由（No Questions Asked）为您办理退款。
+                如果您在首次购买探索体验包后感到不满意，您可以在<strong className="font-semibold text-sage-dark">购买后的 48 小时内</strong>且未消耗探索机会的情况下申请全额退款，我们将不问任何理由（No Questions Asked）为您办理退款。
               </p>
               <p className="mt-2 text-sage-muted">
-                请注意，此政策仅适用于您的首次购买。后续的复购订单由于属于消耗品补充，一般不适用此条款。
+                请注意，此政策仅适用于您的首次购买。后续的复购订单由于属于消耗性额度补充，一般不适用此条款。
               </p>
             </section>
 
@@ -66,7 +66,7 @@ export default function RefundPolicyPage() {
               <h2 className="text-xl font-semibold mb-3">4. 无法退款的情况</h2>
               <ul className="list-disc pl-5 mt-2 space-y-1 text-sage-muted">
                 <li>超过首次购买 48 小时后提出的退款申请；</li>
-                <li>一旦您开始消耗墨水包内的任何额度，由于大模型算力成本已经实际产生，该订单即不可退款；</li>
+                <li>一旦您开始消耗体验包内的任何探索机会，由于大模型算力成本已经实际产生，该订单即不可退款；</li>
                 <li>违反了《服务条款》而导致账户被封禁的情况。</li>
               </ul>
             </section>
@@ -90,7 +90,7 @@ export default function RefundPolicyPage() {
             <section>
               <h2 className="text-xl font-semibold mb-3">2. 48-Hour Money-Back Guarantee</h2>
               <p>
-                If you are not satisfied after your first Ink pack purchase, you can request a full refund <strong className="font-semibold text-sage-dark">within 48 hours of purchase</strong> as long as no Ink has been consumed. We will process the refund for you, no questions asked.
+                If you are not satisfied after your first Exploration pack purchase, you can request a full refund <strong className="font-semibold text-sage-dark">within 48 hours of purchase</strong> as long as no exploration opportunity has been consumed. We will process the refund for you, no questions asked.
               </p>
               <p className="mt-2 text-sage-muted">
                 Please note that this policy applies only to your first-time purchase. Subsequent repurchase orders are considered consumable top-ups and are generally not eligible under this clause.
@@ -108,7 +108,7 @@ export default function RefundPolicyPage() {
               <h2 className="text-xl font-semibold mb-3">4. Non-Refundable Situations</h2>
               <ul className="list-disc pl-5 mt-2 space-y-1 text-sage-muted">
                 <li>Refund requests submitted more than 48 hours after the initial purchase;</li>
-                <li>Once any Ink credits from a pack have been consumed, the entire order becomes non-refundable, as AI compute costs have already been incurred;</li>
+                <li>Once any exploration opportunities from a pack have been consumed, the entire order becomes non-refundable, as AI compute costs have already been incurred;</li>
                 <li>Cases where your account has been suspended or banned due to violations of our Terms of Service.</li>
               </ul>
             </section>

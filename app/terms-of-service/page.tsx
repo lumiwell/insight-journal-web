@@ -62,7 +62,7 @@ export default function TermsOfServicePage() {
             <section>
               <h2 className="text-xl font-semibold mb-3">4. 支付与按需购买</h2>
               <p>
-                觉察 采取“按需购买”（Pay-as-you-go）的模式，不设置强制订阅，也没有自动续费的压力。所有的支付处理由安全的第三方 Merchant of Record (MoR) 平台完成。您可以根据自己的觉察需求，随时补充墨水。
+                觉察 采取“按需购买”（Pay-as-you-go）的模式，不设置强制订阅，也没有自动续费的压力。所有的支付处理由安全的第三方 Merchant of Record (MoR) 平台完成。您可以根据自己的觉察需求，随时补充探索机会额度。
               </p>
             </section>
             
@@ -106,7 +106,7 @@ export default function TermsOfServicePage() {
             <section>
               <h2 className="text-xl font-semibold mb-3">4. Payments and Pay-as-you-go</h2>
               <p>
-                Juecha operates on a "Pay-as-you-go" model with no mandatory subscriptions and no auto-renewal pressure. All payment processing is handled by a secure third-party Merchant of Record (MoR) platform. You can top up your Ink balance at any time according to your journaling needs.
+                Juecha operates on a "Pay-as-you-go" model with no mandatory subscriptions and no auto-renewal pressure. All payment processing is handled by a secure third-party Merchant of Record (MoR) platform. You can top up your exploration opportunities at any time according to your journaling needs.
               </p>
             </section>
             

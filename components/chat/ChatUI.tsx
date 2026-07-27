@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import Cookies from "js-cookie";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronLeft } from "lucide-react";
@@ -21,16 +22,39 @@ import { usePostHog } from "posthog-js/react";
 // 🕒 情绪断代时间配置（方便本地测试）
 // 测试时可以把这些值改成较短的时间，例如 1 * 60 * 1000 (1分钟)
 // ==========================================
-const IDLE_TIMEOUT_MS = 1 * 60 * 1000;         // 常规代谢：默认 6 小时 (测试环境 1 分钟)
+const IDLE_TIMEOUT_MS = 6 * 60 * 60 * 1000;         // 常规代谢：默认 6 小时 (开发测试环境 1 分钟)
 
-export default function ChatUI({ sessionId, diaryId, topic, t, contextDiaryId }: { sessionId: string, diaryId?: string, topic?: string, t?: string, contextDiaryId?: string }) {
+export default function ChatUI({ sessionId, diaryId, topic, t, contextDiaryId, paymentId }: { sessionId: string, diaryId?: string, topic?: string, t?: string, contextDiaryId?: string, paymentId?: string }) {
   const [input, setInput] = useState("");
-  const { user, isExtractingDiary: backgroundGenerating, setIsExtractingDiary: setBackgroundGenerating } = useAuth();
+  const { user, refreshUser, isExtractingDiary: backgroundGenerating, setIsExtractingDiary: setBackgroundGenerating } = useAuth();
   const [showActionSheet, setShowActionSheet] = useState(false);
   const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
   const [turnstileError, setTurnstileError] = useState<boolean>(false);
   const [pendingMessage, setPendingMessage] = useState<string | null>(null);
   const router = useRouter();
+  
+  // Active Sync mechanism for payments
+  useEffect(() => {
+    if (paymentId) {
+      import('@/lib/api').then(({ fetchWithAuth }) => {
+        fetchWithAuth("/api/v1/payments/verify", {
+          method: "POST",
+          body: JSON.stringify({ payment_id: paymentId })
+        }).then(res => res.json()).then(data => {
+          if (data.status === "succeeded") {
+             // Refresh user quota to reflect newly added ink drops
+             refreshUser();
+             // Clean up the URL to prevent subsequent verifications on refresh
+             const url = new URL(window.location.href);
+             url.searchParams.delete('payment_id');
+             window.history.replaceState({}, '', url.pathname + url.search);
+          }
+        }).catch(err => {
+           console.error("Payment verification failed", err);
+        });
+      });
+    }
+  }, [paymentId, refreshUser]);
 
   const {
     messages,
@@ -47,7 +71,7 @@ export default function ChatUI({ sessionId, diaryId, topic, t, contextDiaryId }:
     isLongIdleTime,
     isInitializing,
     error,
-  } = useChatSession(sessionId, backgroundGenerating, contextDiaryId);
+  } = useChatSession(sessionId, backgroundGenerating, contextDiaryId, IDLE_TIMEOUT_MS);
 
   const userMsgCount = messages.filter(m => m.role === "user" && !messageDiaryMap[m.id]).length;
   const canGenerate = userMsgCount >= 2;
@@ -89,7 +113,7 @@ export default function ChatUI({ sessionId, diaryId, topic, t, contextDiaryId }:
 
   const handleGenerateDiaryWithQuotaCheck = (isFromCurtain: boolean) => {
     if (user !== null && user.quota < 1) {
-      setErrorMsg("墨水已耗尽");
+      setErrorMsg("探索机会已用完");
       return;
     }
     posthog?.capture('diary_generation_started', { isFromCurtain, messageCount: userMsgCount });
@@ -163,6 +187,10 @@ export default function ChatUI({ sessionId, diaryId, topic, t, contextDiaryId }:
   const hasReachedAnonLimit = isAnonymous && userMsgCount >= 10;
   const showReachedAnonLimitUI = hasReachedAnonLimit && !isLoading;
 
+  // Logged-in user limits
+  const isApproachingTurnLimit = !isAnonymous && userMsgCount >= 25 && userMsgCount < 30;
+  const showApproachingTurnLimitUI = isApproachingTurnLimit && !isLoading;
+
   const getEmptyStateContent = () => {
     if (topic === "工作焦虑") {
       return { title: "面对工作", subtitle: "不要急，慢慢说，是哪些事情让你感到焦虑？" };
@@ -214,8 +242,8 @@ export default function ChatUI({ sessionId, diaryId, topic, t, contextDiaryId }:
           {/* 全局的进度胶囊已移至 Header.tsx */}
         </AnimatePresence>
         
-        <button 
-          onClick={() => router.push('/')}
+        <Link 
+          href="/"
           className={`absolute top-4 sm:top-6 z-40 p-2.5 rounded-full transition-all duration-500 ${
             isNavVisible 
                   ? 'opacity-100 translate-x-0 left-4 sm:left-6 bg-white/50 backdrop-blur-md text-sage-dark/70 hover:text-sage-dark hover:bg-white/70 shadow-[0_4px_12px_-2px_rgba(0,0,0,0.08)] border border-white/60' 
@@ -223,7 +251,7 @@ export default function ChatUI({ sessionId, diaryId, topic, t, contextDiaryId }:
           }`}
         >
           <ChevronLeft size={24} strokeWidth={2.5} />
-        </button>
+        </Link>
 
         <div className="absolute top-4 sm:top-6 left-0 w-full h-[44px] z-50 transition-all duration-500 pointer-events-none opacity-100 translate-y-0">
           <GlobalGeneratingIndicator />
@@ -267,9 +295,11 @@ export default function ChatUI({ sessionId, diaryId, topic, t, contextDiaryId }:
           hasReachedAnonLimit={showReachedAnonLimitUI}
           hasReachedTurnLimit={showTurnLimitUI}
           isApproachingAnonLimit={showApproachingAnonLimitUI}
+          isApproachingTurnLimit={showApproachingTurnLimitUI}
           userMsgCount={userMsgCount}
           setShowActionSheet={setShowActionSheet}
           isDisabledLogical={hasReachedAnonLimit || hasReachedTurnLimit}
+          handleGenerateDiary={handleGenerateDiaryWithQuotaCheck}
         />
       </motion.div>
       

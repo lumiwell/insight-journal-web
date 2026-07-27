@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Trash2, Mail, Droplets, Download } from "lucide-react";
+import { X, Trash2, Mail, Sparkles, Download } from "lucide-react";
 
 interface SettingsModalProps {
   isOpen: boolean;
@@ -72,10 +72,10 @@ export default function SettingsModal({ isOpen, onClose, onDeleteAccount, onExpo
 
                 <div className="flex items-center justify-between bg-sage-50/50 p-4 rounded-2xl border border-sage-light/20">
                   <div className="flex items-center gap-3 text-sage-dark/80">
-                    <Droplets size={18} />
-                    <span className="text-sm font-medium">剩余墨水</span>
+                    <Sparkles size={18} />
+                    <span className="text-sm font-medium">剩余探索机会</span>
                   </div>
-                  <span className="text-sm font-bold text-sage-primary">{user.quota} 滴</span>
+                  <span className="text-sm font-bold text-sage-primary">{user.quota} 次</span>
                 </div>
 
                 <div className="flex items-center justify-between bg-sage-50/50 p-4 rounded-2xl border border-sage-light/20">

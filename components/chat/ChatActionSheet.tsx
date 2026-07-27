@@ -36,7 +36,7 @@ export default function ChatActionSheet({
                 type="button"
                 onClick={() => {
                   if (user !== null && !hasQuota) {
-                    setErrorMsg("墨水已耗尽");
+                    setErrorMsg("探索机会已用完");
                     setShowActionSheet(false);
                   } else if (!canGenerate) {
                     setErrorMsg("至少 2 轮对话才能生成日记");

@@ -1,28 +1,54 @@
 "use client";
 
+import { useState } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { Sparkles, BrainCircuit, HeartHandshake, ArrowRight, CheckCircle2, Leaf } from "lucide-react";
-import { usePaddle } from "@/app/paddle-provider";
 import { useAuth } from "@/context/AuthContext";
+import { fetchWithAuth } from "@/lib/api";
 
 export default function LandingPage() {
   const router = useRouter();
-  const paddle = usePaddle();
   const { user } = useAuth();
 
-  const handleSubscribe = (priceId: string | undefined) => {
+  const [paymentError, setPaymentError] = useState("");
+  const [isSubscribing, setIsSubscribing] = useState<string | null>(null);
+
+  const handleSubscribe = async (priceId: string | undefined, source: string = 'landing_page') => {
     if (!priceId) return;
     if (!user) {
-      router.push('/login?returnTo=/#pricing');
+      router.push('/login?returnTo=%2F%23pricing');
       return;
     }
-    if (paddle) {
-      paddle.Checkout.open({
-        items: [{ priceId, quantity: 1 }],
-        customer: { email: user?.email || '' },
-        customData: { userId: user?.id?.toString() || '' }
+    
+    setPaymentError("");
+    setIsSubscribing(priceId);
+    
+    try {
+      const response = await fetchWithAuth("/api/v1/payments/create-checkout", {
+        method: "POST",
+        body: JSON.stringify({ 
+          price_id: priceId, 
+          return_url: window.location.origin + "/chat",
+          cancel_url: window.location.origin + "/#pricing",
+          source: source
+        }),
       });
+      
+      const data = await response.json();
+      
+      if (data?.checkout_url) {
+        window.location.href = data.checkout_url;
+      } else {
+        console.error("Backend returned error:", data?.detail);
+        setPaymentError("支付服务暂时繁忙，请稍后重试");
+        setIsSubscribing(null);
+      }
+    } catch (error: any) {
+      console.error("Error creating checkout:", error);
+      setPaymentError("创建支付请求失败，请检查网络连接");
+      setIsSubscribing(null);
     }
   };
 
@@ -74,13 +100,13 @@ export default function LandingPage() {
           transition={{ duration: 0.6, delay: 0.3 }}
           className="flex flex-col sm:flex-row gap-4 items-center"
         >
-          <button 
-            onClick={handleStart}
+          <Link 
+            href="/chat"
             className="px-8 py-4 bg-sage-primary text-white rounded-full font-medium text-lg hover:bg-[#7a9179] transition-all hover:shadow-lg shadow-sage-primary/20 flex items-center justify-center gap-2"
           >
             {user ? "开始对话" : "免费开始"}
             <ArrowRight size={20} />
-          </button>
+          </Link>
           <button onClick={(e) => { e.preventDefault(); document.querySelector('#pricing')?.scrollIntoView({ behavior: 'smooth' }); }} className="px-8 py-4 bg-transparent text-sage-dark border border-sage-light rounded-full font-medium text-lg hover:bg-sage-light/50 transition-all">
             了解定价
           </button>
@@ -169,6 +195,12 @@ export default function LandingPage() {
         <div className="text-center mb-16 w-full max-w-5xl mx-auto">
           <h2 className="text-3xl sm:text-4xl font-bold text-sage-dark mb-4">按需购买，没有订阅压力</h2>
           <p className="text-sage-muted text-lg font-medium">「一杯咖啡的价格，换一次与内心的深度对话」</p>
+          
+          {paymentError && (
+            <div className="mt-8 mx-auto max-w-md p-4 bg-red-50 border border-red-200 text-red-600 rounded-xl text-sm font-medium animate-in fade-in slide-in-from-bottom-2">
+              {paymentError}
+            </div>
+          )}
         </div>
 
         <div className="grid md:grid-cols-3 gap-6 sm:gap-8 w-full max-w-5xl mx-auto items-center">
@@ -179,15 +211,16 @@ export default function LandingPage() {
             <div className="mb-4">
               <span className="text-4xl font-bold text-sage-dark">$3.99</span>
             </div>
-            <div className="text-sm text-sage-dark/90 font-medium mb-8">
-              包含 4 滴墨水 (均价 $1.00/次)
-            </div>
             <ul className="text-sm text-sage-dark/80 space-y-3 mb-8">
-               <li className="flex gap-2 items-center"><CheckCircle2 className="text-sage-primary shrink-0" size={18} /> 1 滴墨水 = 1 篇 AI 专属日记</li>
-               <li className="flex gap-2 items-center"><CheckCircle2 className="text-sage-primary shrink-0" size={18} /> 对话不消耗墨水</li>
+               <li className="flex gap-2 items-center"><CheckCircle2 className="text-sage-primary shrink-0" size={18} /> 4 次完整的情绪梳理</li>
+               <li className="flex gap-2 items-center"><CheckCircle2 className="text-sage-primary shrink-0" size={18} /> 4 篇深度洞察日记</li>
             </ul>
-            <button onClick={() => handleSubscribe(process.env.NEXT_PUBLIC_PADDLE_PRICE_BASIC)} className="mt-auto w-full py-3 rounded-full font-medium border-2 border-sage-primary text-sage-primary hover:bg-sage-50 transition-colors">
-              购买墨水
+            <button 
+              onClick={() => handleSubscribe(process.env.NEXT_PUBLIC_DODO_PRICE_INK_4)} 
+              disabled={isSubscribing === process.env.NEXT_PUBLIC_DODO_PRICE_INK_4}
+              className="mt-auto w-full py-3 rounded-full font-medium border-2 border-sage-primary text-sage-primary hover:bg-sage-50 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              {isSubscribing === process.env.NEXT_PUBLIC_DODO_PRICE_INK_4 ? "正在连接..." : "立即购买"}
             </button>
           </div>
 
@@ -204,15 +237,17 @@ export default function LandingPage() {
                 <span className="text-4xl font-bold text-white">$9.99</span>
                 <span className="bg-white text-sage-dark px-2.5 py-1 rounded-md text-sm font-bold mb-1 shadow-sm">省 17%</span>
               </div>
-              <div className="text-sm text-white/90 font-medium mb-8">
-                包含 12 滴墨水 (均价 $0.83/次)
-              </div>
               <ul className="text-sm text-white/90 space-y-3 mb-8">
-                 <li className="flex gap-2 items-center"><CheckCircle2 className="text-sage-primary shrink-0" size={18} /> 1 滴墨水 = 1 篇 AI 专属日记</li>
-                 <li className="flex gap-2 items-center"><CheckCircle2 className="text-sage-primary shrink-0" size={18} /> 对话不消耗墨水</li>
+                 <li className="flex gap-2 items-center"><CheckCircle2 className="text-sage-primary shrink-0" size={18} /> 12 次完整的情绪梳理</li>
+                 <li className="flex gap-2 items-center"><CheckCircle2 className="text-sage-primary shrink-0" size={18} /> 12 篇深度洞察日记</li>
+                 <li className="flex gap-2 items-center"><CheckCircle2 className="text-sage-primary shrink-0" size={18} /> 基于日记继续对话</li>
               </ul>
-              <button onClick={() => handleSubscribe(process.env.NEXT_PUBLIC_PADDLE_PRICE_PRO)} className="mt-auto w-full py-3 rounded-full font-bold bg-sage-primary text-white hover:bg-[#7a9179] transition-colors shadow-lg shadow-sage-primary/20">
-                购买墨水
+              <button 
+                onClick={() => handleSubscribe(process.env.NEXT_PUBLIC_DODO_PRICE_INK_12)} 
+                disabled={isSubscribing === process.env.NEXT_PUBLIC_DODO_PRICE_INK_12}
+                className="mt-auto w-full py-3 rounded-full font-bold bg-sage-primary text-white hover:bg-[#7a9179] transition-colors shadow-lg shadow-sage-primary/20 disabled:opacity-50 disabled:cursor-not-allowed"
+              >
+                {isSubscribing === process.env.NEXT_PUBLIC_DODO_PRICE_INK_12 ? "正在连接..." : "立即购买"}
               </button>
             </div>
           </div>
@@ -225,15 +260,17 @@ export default function LandingPage() {
               <span className="text-4xl font-bold text-sage-dark">$19.99</span>
               <span className="bg-sage-primary text-white px-2.5 py-1 rounded-md text-sm font-bold mb-1 shadow-sm">省 34%</span>
             </div>
-            <div className="text-sm text-sage-dark/90 font-medium mb-8">
-              包含 30 滴墨水 (均价 $0.66/次)
-            </div>
             <ul className="text-sm text-sage-dark/80 space-y-3 mb-8">
-               <li className="flex gap-2 items-center"><CheckCircle2 className="text-sage-primary shrink-0" size={18} /> 1 滴墨水 = 1 篇 AI 专属日记</li>
-               <li className="flex gap-2 items-center"><CheckCircle2 className="text-sage-primary shrink-0" size={18} /> 对话不消耗墨水</li>
+               <li className="flex gap-2 items-center"><CheckCircle2 className="text-sage-primary shrink-0" size={18} /> 30 次完整的情绪梳理</li>
+               <li className="flex gap-2 items-center"><CheckCircle2 className="text-sage-primary shrink-0" size={18} /> 30 篇深度洞察日记</li>
+               <li className="flex gap-2 items-center"><CheckCircle2 className="text-sage-primary shrink-0" size={18} /> 基于日记继续对话</li>
             </ul>
-            <button onClick={() => handleSubscribe(process.env.NEXT_PUBLIC_PADDLE_PRICE_ULTIMATE)} className="mt-auto w-full py-3 rounded-full font-medium border-2 border-sage-primary text-sage-primary hover:bg-sage-50 transition-colors">
-              购买墨水
+            <button 
+              onClick={() => handleSubscribe(process.env.NEXT_PUBLIC_DODO_PRICE_INK_30)} 
+              disabled={isSubscribing === process.env.NEXT_PUBLIC_DODO_PRICE_INK_30}
+              className="mt-auto w-full py-3 rounded-full font-medium border-2 border-sage-primary text-sage-primary hover:bg-sage-50 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              {isSubscribing === process.env.NEXT_PUBLIC_DODO_PRICE_INK_30 ? "正在连接..." : "立即购买"}
             </button>
           </div>
         </div>
