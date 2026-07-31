@@ -35,6 +35,11 @@ export const metadata: Metadata = {
     title: "觉察 - 你的认知之镜",
     description: "用 AI 引导式对话记录每一天，看清情绪背后的思维模式。",
   },
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "default",
+    title: "觉察",
+  },
 };
 
 import type { Viewport } from 'next'
